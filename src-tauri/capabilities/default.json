@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the notch and free buddy windows",
+  "windows": ["notch", "cat"],
+  "permissions": [
+    "core:default",
+    "opener:default"
+  ]
+}

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Clipping bentuk squircle app icon -->
+    <clipPath id="icon-squircle">
+      <rect x="20" y="20" width="472" height="472" rx="106" ry="106" />
+    </clipPath>
+
+    <!-- Gradasi pola notch atas -->
+    <linearGradient id="grad-notch" x1="256" y1="20" x2="256" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11151A" />
+      <stop offset="100%" stop-color="#1A2028" />
+    </linearGradient>
+
+    <!-- Gradasi bayangan lipatan pita -->
+    <linearGradient id="grad-top-bar" x1="270" y1="142" x2="352" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B54E2E" />
+      <stop offset="100%" stop-color="#5C2212" />
+    </linearGradient>
+
+    <linearGradient id="grad-top-fold" x1="384" y1="125" x2="384" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C85D3B" />
+      <stop offset="100%" stop-color="#963B20" />
+    </linearGradient>
+
+    <linearGradient id="grad-left-stem" x1="147" y1="174" x2="147" y2="362" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E150B" />
+      <stop offset="22%" stop-color="#8F3920" />
+      <stop offset="85%" stop-color="#8F3920" />
+      <stop offset="100%" stop-color="#5E2212" />
+    </linearGradient>
+
+    <linearGradient id="grad-bottom-fold" x1="160" y1="393" x2="220" y2="393" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C45A38" />
+      <stop offset="55%" stop-color="#B54E2E" />
+      <stop offset="100%" stop-color="#581F10" />
+    </linearGradient>
+
+    <linearGradient id="grad-mid-navy" x1="255" y1="250" x2="225" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1E2A" />
+      <stop offset="65%" stop-color="#1C3B52" />
+      <stop offset="100%" stop-color="#1C3B52" />
+    </linearGradient>
+
+    <linearGradient id="grad-right-navy" x1="384" y1="174" x2="384" y2="235" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1924" />
+      <stop offset="100%" stop-color="#1C3B52" />
+    </linearGradient>
+
+    <linearGradient id="grad-gold-diagonal" x1="254" y1="208" x2="382" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9A773" />
+      <stop offset="85%" stop-color="#C4A16D" />
+      <stop offset="100%" stop-color="#A88653" />
+    </linearGradient>
+
+    <!-- Tekstur grain halus ala risograph -->
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.07" />
+      </feComponentTransfer>
+      <feComposite operator="in" in="softNoise" in2="SourceGraphic" />
+    </filter>
+  </defs>
+
+  <!-- Kontainer utama ikon -->
+  <g clip-path="url(#icon-squircle)">
+    <!-- Latar belakang krem -->
+    <rect x="20" y="20" width="472" height="472" fill="#EFE6D5" />
+
+    <!-- Pola Notch Atas -->
+    <g id="top-notch">
+      <!-- Bodi lekukan notch -->
+      <path d="M 126 20 C 154 20, 162 66, 192 66 H 320 C 350 66, 358 20, 386 20 Z" fill="url(#grad-notch)" />
+      <!-- Speaker / Earpiece -->
+      <rect x="224" y="39" width="56" height="8" rx="4" fill="#252D37" />
+      <!-- Lensa Kamera Depan -->
+      <circle cx="302" cy="43" r="8" fill="#232B35" />
+      <circle cx="302" cy="43" r="4.5" fill="#0E1318" />
+      <circle cx="300" cy="41" r="1.8" fill="#46566B" opacity="0.75" />
+    </g>
+
+    <!-- Batang vertikal kanan (Navy) -->
+    <path d="M 352 174 H 416 V 424 H 352 Z" fill="url(#grad-right-navy)" />
+
+    <!-- Batang vertikal kiri (Terracotta gelap) -->
+    <path d="M 112 174 H 182 V 362 H 112 Z" fill="url(#grad-left-stem)" />
+
+    <!-- Lipatan sudut bawah kiri (Terracotta) -->
+    <path d="M 112 362 H 220 V 424 H 182 Z" fill="url(#grad-bottom-fold)" />
+
+    <!-- Batang vertikal tengah dengan lengkungan bawah (Navy) -->
+    <path d="M 220 208 H 245 L 284 275 V 360 A 64 64 0 0 1 220 424 Z" fill="url(#grad-mid-navy)" />
+
+    <!-- Pita horizontal atas (Terracotta) -->
+    <path d="M 20 110 H 352 V 174 H 20 Z" fill="url(#grad-top-bar)" />
+
+    <!-- Segitiga lipatan sudut kanan atas (Terracotta cerah) -->
+    <path d="M 352 110 L 416 174 H 352 Z" fill="url(#grad-top-fold)" />
+
+    <!-- Pita diagonal utama (Gold / Tan) -->
+    <path d="M 220 208 H 288 L 416 424 H 348 Z" fill="url(#grad-gold-diagonal)" />
+
+    <!-- Lapisan tekstur kertas halus -->
+    <rect x="20" y="20" width="472" height="472" fill="#000000" filter="url(#paper-grain)" pointer-events="none" />
+  </g>
+</svg>

@@ -1,0 +1,1012 @@
+@import "tailwindcss";
+
+@theme {
+  --ease-spring: cubic-bezier(0.32, 1.28, 0.54, 1);
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-bounce: cubic-bezier(0.3, 1.4, 0.6, 1);
+
+  --color-notch-cyan: #64d2ff;
+  --color-win-accent: #4cc2ff;
+  --color-pomo-coral: #ff6b4a;
+  --color-claude-terracotta: #d97757;
+  --color-claude-ink: #e8946f;
+  --color-notch-popover: rgba(22, 22, 26, 0.96);
+  --color-notch-elevated: #2c2c2e;
+  --color-notch-muted-surface: #3a3a3c;
+
+  --text-notch-micro: 0.731rem;
+  --text-notch-micro--line-height: 1.3;
+  --text-notch-2xs: 0.769rem;
+  --text-notch-2xs--line-height: 1.35;
+  --text-notch-caption: 0.808rem;
+  --text-notch-caption--line-height: 1.35;
+  --text-notch-xs: 0.846rem;
+  --text-notch-xs--line-height: 1.35;
+  --text-notch-sm: 0.885rem;
+  --text-notch-sm--line-height: 1.35;
+  --text-notch-base: 0.923rem;
+  --text-notch-base--line-height: 1.4;
+  --text-notch-lg: 1.154rem;
+  --text-notch-lg--line-height: 1.3;
+  --text-notch-kpi: 1.846rem;
+  --text-notch-kpi--line-height: 1;
+  --text-notch-hero: 2.769rem;
+  --text-notch-hero--line-height: 0.92;
+
+  --radius-notch-micro: 4px;
+  --radius-notch-control: 7px;
+  --radius-notch-input: 9px;
+  --radius-notch-panel: 12px;
+  --radius-notch-card: 14px;
+  --radius-notch-bento: 18px;
+
+  --shadow-notch-thumb: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-notch-popover: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-notch-card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --animate-vinyl-spin: vinyl-spin 5.5s linear infinite;
+  --animate-radar-sweep: radar-sweep var(--scan-duration) linear both;
+  --animate-discovery-spin: discovery-spin 850ms linear infinite;
+  --animate-radar-reveal: radar-reveal 170ms ease-out var(--radar-reveal, 0ms) both;
+  --animate-lyr-mq: lyrMq var(--mq-dur, 3s) ease-in-out 1s both;
+  --animate-page-in: pageIn 0.18s ease;
+  --animate-think-puff: thinkPuff 1.4s ease-in-out infinite;
+  --animate-think-bob: thinkBob 1.8s ease-in-out infinite;
+  --animate-csk-breathe: cskBreathe 3.2s ease-in-out infinite;
+  --animate-csk-bob: cskBob 0.56s ease-in-out infinite;
+  --animate-csk-doze: cskDoze 2.4s ease-in-out infinite;
+  --animate-csk-hop: cskHop 0.42s ease-in-out infinite;
+  @keyframes vinyl-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes liquid-wave {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes radar-sweep {
+    from { transform: translate(-50%, -50%) rotate(0turn); }
+    to { transform: translate(-50%, -50%) rotate(1turn); }
+  }
+  @keyframes radar-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes discovery-spin {
+    to { rotate: 1turn; }
+  }
+  @keyframes lyrMq {
+    to { transform: translateX(var(--mq-dist, 0px)); }
+  }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes thinkPuff {
+    0%, 100% { transform: scale(0.8); opacity: 0.75; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  @keyframes thinkBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes cskBreathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scaleY(1.03) scaleX(0.985); }
+  }
+  @keyframes cskBob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.025); }
+  }
+  @keyframes cskDoze {
+    0%, 100% { transform: translateY(2px) rotate(-2deg) scaleY(0.96); }
+    50% { transform: translateY(3px) rotate(2deg) scaleY(0.94); }
+  }
+  @keyframes cskHop {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    45% { transform: translateY(-7px) scaleY(1.04); }
+  }
+  @keyframes prayer-cloud-drift {
+    from { transform: translateX(-12px); }
+    to { transform: translateX(14px); }
+  }
+  @keyframes compact-face-peek {
+    from { transform: scale(1.2, 0.16); }
+    to { transform: scale(1); }
+  }
+  @keyframes compact-face-wave {
+    0% { transform: translateY(5px) rotate(10deg) scaleY(0.82); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.68, 0.3, 1); }
+    24% { transform: translateY(-12px) rotate(-23deg) scaleY(1.05); opacity: 1; animation-timing-function: ease-in-out; }
+    43% { transform: translateY(-13px) rotate(32deg) scaleY(1.12); opacity: 1; animation-timing-function: ease-in-out; }
+    63% { transform: translateY(-12px) rotate(-15deg); opacity: 1; animation-timing-function: ease-in-out; }
+    77% { transform: translateY(-10px) rotate(10deg); opacity: 1; animation-timing-function: ease-in; }
+    100% { transform: translateY(5px) rotate(5deg) scaleY(0.86); opacity: 0; }
+  }
+  @keyframes compact-face-cheer {
+    0% { transform: translateY(5px) scaleY(0.78); opacity: 0; animation-timing-function: cubic-bezier(0.14, 0.72, 0.24, 1); }
+    30%, 51% { transform: translateY(-17px) rotate(var(--face-lift-tilt)) scaleY(1.12); opacity: 1; animation-timing-function: ease-in; }
+    100% { transform: translateY(5px) scaleY(0.85); opacity: 0; }
+  }
+  @keyframes compact-face-zzz {
+    0% { opacity: 0; transform: translateY(2px); }
+    28%, 52% { opacity: 1; }
+    100% { opacity: 0; transform: translate(3px, -2px); }
+  }
+  @keyframes bump {
+    0% { transform: translateX(-50%) scale(1); }
+    40% { transform: translateX(-50%) scale(1.035, 1.08); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+  @keyframes openShadow {
+    0% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0), 0 2px 8px rgba(0, 0, 0, 0), 0 0 0 1px rgba(255, 255, 255, 0); }
+    28%, 68% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0), 0 2px 8px rgba(0, 0, 0, 0), 0 0 0 1px rgba(255, 255, 255, 0.12); }
+  }
+  @keyframes openShadowDark {
+    0% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0), 0 2px 8px rgba(0, 0, 0, 0), 0 0 0 1px rgba(0, 0, 0, 0); }
+    28%, 68% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0); }
+    100% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0), 0 2px 8px rgba(0, 0, 0, 0), 0 0 0 1px rgba(0, 0, 0, 0.14); }
+  }
+  @keyframes olTimerBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.1; }
+  }
+}
+
+@theme inline {
+  --color-notch-bg: var(--notch-bg);
+  --color-notch-ring: var(--notch-ring);
+  --color-notch-text: var(--notch-text);
+  --color-notch-dim: var(--notch-dim);
+  --color-notch-faint: var(--notch-faint);
+  --color-notch-card: var(--notch-card);
+  --color-notch-border: var(--notch-border);
+  --color-notch-fg: rgb(var(--notch-fg));
+  --color-notch-accent: var(--accent);
+  --color-notch-accent2: var(--accent2);
+  --color-notch-blue: var(--notch-blue);
+  --color-notch-green: var(--notch-green);
+  --color-notch-red: var(--notch-red);
+  --color-notch-orange: var(--notch-orange);
+  --color-notch-yellow: var(--notch-yellow);
+  --color-notch-purple: var(--notch-purple);
+}
+
+@utility notch-nav-button {
+  &:focus-visible {
+    outline: 2px solid var(--notch-text);
+    outline-offset: -2px;
+  }
+}
+
+@utility tabs-fade-r {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), rgba(0, 0, 0, 0.12));
+  mask-image: linear-gradient(to right, #000 calc(100% - 26px), rgba(0, 0, 0, 0.12));
+}
+
+@utility tabs-fade-l {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 26px), rgba(0, 0, 0, 0.12));
+  mask-image: linear-gradient(to left, #000 calc(100% - 26px), rgba(0, 0, 0, 0.12));
+}
+
+@utility tabs-fade-lr {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.12),
+    #000 26px,
+    #000 calc(100% - 26px),
+    rgba(0, 0, 0, 0.12)
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.12),
+    #000 26px,
+    #000 calc(100% - 26px),
+    rgba(0, 0, 0, 0.12)
+  );
+}
+
+@utility notch-focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+}
+
+@utility bidi-plain {
+  unicode-bidi: plaintext;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility notch-face-glow {
+  filter: drop-shadow(0 0 2px #8ed7ffbd) drop-shadow(0 0 4px #528bfa85);
+}
+
+@utility hud-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    color-mix(in srgb, currentColor 8%, transparent) 2px 3px
+  );
+}
+
+@utility border-notch-active {
+  border-width: 1.5px;
+}
+
+@layer components {
+  .notch-eyebrow {
+    font-size: var(--text-notch-caption);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--notch-dim);
+  }
+}
+
+:root {
+  --spring: cubic-bezier(0.32, 1.28, 0.54, 1);
+  --smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur: 0.48s;
+  --bg: #000000;
+  --ring: #000000;
+  --notch-bg: #000000;
+  --notch-ring: #000000;
+  --notch-text: #f5f5f7;
+  --notch-dim: #8e8e93;
+  --notch-faint: rgba(255, 255, 255, 0.08);
+  --notch-card: rgba(255, 255, 255, 0.055);
+  --notch-border: rgba(255, 255, 255, 0.1);
+  --notch-fg: 255, 255, 255;
+  --accent: #ffffff;
+  --accent2: #a0a0aa;
+  --notch-blue: #0a84ff;
+  --notch-green: #30d158;
+  --notch-red: #ff453a;
+  --notch-orange: #ff9f0a;
+  --notch-yellow: #ffd60a;
+  --notch-purple: #bf5af2;
+  --kar-on: #ffd60a;
+  --kar-off: rgba(255, 255, 255, 0.58);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    color: var(--notch-text);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+/* Custom thin scrollbar (webkit pseudo-elements) */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-notch-fg) 18%, transparent) transparent;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-notch-fg) 20%, transparent);
+  border-radius: 2px;
+}
+
+/* Container queries for compact music view */
+.music-container {
+  container: music / inline-size;
+}
+@container music (max-width: 270px) {
+  .music-art-wrap {
+    width: 52px;
+    height: 52px;
+  }
+}
+@container music (max-width: 240px) {
+  .music-controls {
+    gap: 2px;
+  }
+}
+@container music (max-width: 210px) {
+  .music-ctl-small {
+    display: none;
+  }
+}
+
+/* Global idle-CPU pause guard */
+.notch-resting *,
+.notch-resting *::before,
+.notch-resting *::after {
+  animation-play-state: paused !important;
+}
+
+/* Visualizer paused guard */
+.music-viz.viz-paused .anim-viz-bar {
+  animation-name: none;
+  height: 4px;
+}
+
+/* Shared micro-loop animations & keyframes */
+@keyframes viz-bar {
+  0% { height: 18%; }
+  50% { height: 70%; }
+  100% { height: 100%; }
+}
+
+@keyframes hud-wiggle {
+  18% { transform: rotate(-12deg); }
+  42% { transform: rotate(12deg); }
+  66% { transform: rotate(-6deg); }
+  86% { transform: rotate(3deg); }
+}
+
+@keyframes zzz-float {
+  0% { opacity: 0; transform: translate(0, 10px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(14px, -16px); }
+}
+
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes heart-float {
+  from { opacity: 1; transform: translateY(0) scale(0.6); }
+  to { opacity: 0; transform: translateY(-22px) scale(1.2); }
+}
+
+@keyframes think-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes cb-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+@keyframes rd-eq {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes nf-drop {
+  from { transform: translateY(-30px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.anim-viz-bar {
+  animation: viz-bar 0.9s ease-in-out infinite alternate;
+}
+.anim-swap-in {
+  animation: swap-in 0.45s var(--ease-spring);
+}
+.anim-hud-wiggle {
+  animation: hud-wiggle 0.42s ease-in-out;
+}
+.anim-zzz {
+  animation: zzz-float 3s ease-in-out infinite;
+}
+.anim-heart {
+  animation: heart-float 1.4s ease-out forwards;
+}
+.anim-think-dot {
+  animation: think-dot 1s ease-in-out infinite;
+}
+.anim-rd-eq {
+  animation: rd-eq 0.9s ease-in-out infinite alternate;
+}
+.anim-nf-drop {
+  animation: nf-drop 0.5s var(--spring);
+}
+.anim-shimmer {
+  background: linear-gradient(90deg, var(--notch-dim) 0%, var(--notch-dim) 35%, var(--notch-text) 50%, var(--notch-dim) 65%, var(--notch-dim) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cb-shimmer 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-viz-bar,
+  .anim-swap-in,
+  .anim-hud-wiggle,
+  .anim-zzz,
+  .anim-heart,
+  .anim-think-dot,
+  .anim-rd-eq,
+  .anim-nf-drop,
+  .anim-shimmer {
+    animation: none;
+  }
+}
+
+/* Cross-tree #notch choreography & :has() theme hooks */
+@layer components {
+  #notch {
+    --kar-on: #ffd60a;
+    --kar-off: rgba(255, 255, 255, 0.58);
+  }
+  #notch.ink-dark {
+    --kar-on: var(--notch-text);
+    --kar-off: rgba(0, 0, 0, 0.42);
+  }
+  #notch.open .closed-peek-strip,
+  #notch.autohidden .closed-peek-strip {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  #notch.closing ~ .notch-buddy-wrap {
+    transition: opacity 0.4s ease, transform var(--dur) var(--smooth);
+  }
+  [data-peek-transition="out"] #notch.closed,
+  [data-peek-transition="out"] .notch-activities {
+    opacity: 0 !important;
+    transition: opacity 85ms ease-in;
+  }
+  [data-peek-transition="out"] #notch.closed {
+    transition:
+      width var(--dur) var(--spring),
+      height var(--dur) var(--spring),
+      left var(--dur) var(--spring),
+      top 0.32s var(--smooth),
+      opacity 85ms ease-in;
+  }
+  [data-peek-transition="prepare"] #notch.closed,
+  [data-peek-transition="prepare"] .notch-activities {
+    opacity: 0 !important;
+    transition: none;
+  }
+  [data-peek-transition="prepare"] #notch.closed {
+    height: min(var(--h), 14px);
+  }
+  [data-peek-transition="in"] #notch.open {
+    transition:
+      opacity 140ms ease-out,
+      height 190ms var(--smooth),
+      width var(--dur) var(--spring),
+      left var(--dur) var(--spring);
+  }
+  [data-peek-transition="in"] #notch.open #closed-layer {
+    visibility: hidden;
+  }
+  #notch.open:has(> .notch-clip > .prayer-sky):has(#pages > :last-child .prayer-view, #open-layer main .prayer-view) #open-layer {
+    --prayer-sky-accent: #93d9ff;
+    --notch-text: #f5f7fb;
+    --notch-dim: #b3c1cf;
+    --notch-fg: 255, 255, 255;
+    --notch-faint: rgba(255, 255, 255, 0.09);
+    --dim: #b3c1cf;
+    color: var(--notch-text);
+  }
+  #notch.open:has(> .notch-clip > .prayer-sky[data-tone="light"]):has(#pages > :last-child .prayer-view, #open-layer main .prayer-view) #open-layer {
+    --prayer-scheme: light;
+    --prayer-sky-accent: #064c74;
+    --notch-text: #102739;
+    --notch-dim: #294357;
+    --notch-fg: 16, 39, 57;
+    --notch-faint: rgba(16, 39, 57, 0.09);
+    --dim: var(--notch-dim);
+  }
+  #notch.open:has(#pages > :last-child .prayer-view, #open-layer main .prayer-view) .prayer-sky {
+    display: block;
+  }
+
+  /* Compact Face trigono gaze math & resting exception */
+  .compact-face-art[data-tracks-shape="true"] .compact-face-eye-left {
+    --eye-glance: calc(-1 * var(--face-glance, 0));
+  }
+  .compact-face-art[data-tracks-shape="true"] .compact-face-eye-right {
+    --eye-glance: var(--face-glance, 0);
+  }
+  .compact-face-art[data-tracks-shape="true"] .compact-face-eye {
+    --eye-toward: max(0, var(--eye-glance));
+    --eye-away: max(0, calc(-1 * var(--eye-glance)));
+    transform:
+      translateY(calc(1.4px * var(--eye-away) - 2px * var(--eye-toward)))
+      rotate(calc(7deg * var(--face-glance, 0)))
+      scale(
+        calc(1 + 0.11 * var(--eye-toward) - 0.15 * var(--eye-away)),
+        calc(1 + 0.1 * var(--eye-toward) - 0.39 * var(--eye-away))
+      );
+  }
+  .notch-resting .compact-face .compact-face-hand,
+  .notch-resting .compact-face .compact-face-eye,
+  .notch-resting .compact-face .compact-face-ornament {
+    animation-play-state: running !important;
+  }
+
+  /* Notch Shell multi-state morphing engine (#notch, .ear, #glow, #tonznook-dock, #outlineFx, .notif-stack) */
+  #notch {
+    position: absolute;
+    top: 0;
+    left: calc(50% + var(--notch-center-offset, 0px));
+    width: var(--w, 200px);
+    height: var(--h, 32px);
+    transform: translateX(-50%);
+    background: var(--bg, #000000);
+    border-radius: 0 0 var(--r, 12px) var(--r, 12px);
+    transition:
+      width var(--dur) var(--spring),
+      height var(--dur) var(--spring),
+      border-radius var(--dur) var(--smooth),
+      box-shadow 0.4s ease,
+      left var(--dur) var(--spring),
+      opacity 0.3s ease,
+      top 0.32s var(--smooth);
+    will-change: width, height;
+  }
+  #notch:not(.open):not(.hovering):not(.alerting) {
+    opacity: var(--closed-opacity, 1);
+  }
+  #notch.autohidden {
+    top: calc(-1 * var(--h, 32px) + 4px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  #notch.autohidden.tucked {
+    top: calc(-1 * var(--h, 32px) + 10px);
+  }
+  #notch.autohidden #closed-layer {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #notch.tucked::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 26px;
+    height: 3px;
+    margin-left: -13px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.45);
+    pointer-events: none;
+  }
+  #notch.ink-dark.tucked::after {
+    background: rgba(0, 0, 0, 0.4);
+  }
+  #notch.open {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  #notch.open.glow-on.has-media.on-home {
+    box-shadow:
+      0 10px 44px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+  #notch.tele-on {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  #notch.tele-on:not(.open):not(.hovering):not(.alerting) {
+    opacity: 1;
+  }
+  #notch.closing {
+    transition-timing-function:
+      var(--smooth), var(--smooth), var(--smooth), ease, var(--smooth), ease, var(--smooth);
+  }
+  #notch.shadow-off:is(.open, .tele-on),
+  #notch.shadow-off.open.glow-on.has-media.on-home {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  #notch.ink-dark.shadow-off:is(.open, .tele-on),
+  #notch.ink-dark.shadow-off.open.glow-on.has-media.on-home {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+  }
+  #notch.shadow-opening:is(.open, .tele-on) {
+    animation: openShadow 1.4s ease both;
+  }
+  #notch.ink-dark.shadow-opening:is(.open, .tele-on) {
+    animation: openShadowDark 1.4s ease both;
+  }
+  #notch.bump {
+    animation: bump 0.42s var(--spring);
+  }
+  #notch.shadow-opening.bump:is(.open, .tele-on) {
+    animation: openShadow 1.4s ease both, bump 0.42s var(--spring);
+  }
+  #notch.ink-dark.shadow-opening.bump:is(.open, .tele-on) {
+    animation: openShadowDark 1.4s ease both, bump 0.42s var(--spring);
+  }
+
+  .ear {
+    position: absolute;
+    top: 0;
+    width: var(--ear, 8px);
+    height: var(--ear, 8px);
+    transition: width var(--dur) var(--smooth), height var(--dur) var(--smooth), left var(--dur) var(--smooth), right var(--dur) var(--smooth);
+    pointer-events: none;
+  }
+  .ear.left {
+    left: calc(-1 * var(--ear, 8px) + 0.5px);
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--ear, 8px) - 0.5px), var(--bg, #000000) var(--ear, 8px));
+  }
+  .ear.right {
+    right: calc(-1 * var(--ear, 8px) + 0.5px);
+    background: radial-gradient(circle at 100% 100%, transparent calc(var(--ear, 8px) - 0.5px), var(--bg, #000000) var(--ear, 8px));
+  }
+  #notch:is(.look-glass, .look-blur, .look-clear) .ear.left {
+    left: calc(-1 * var(--ear, 8px));
+  }
+  #notch:is(.look-glass, .look-blur, .look-clear) .ear.right {
+    right: calc(-1 * var(--ear, 8px));
+  }
+  #notch.curve-own .ear {
+    height: var(--ear-y, var(--ear, 8px));
+  }
+  #notch.curve-own .ear.left {
+    background: radial-gradient(var(--ear, 8px) var(--ear-y, var(--ear, 8px)) at 0 100%, transparent calc(var(--ear, 8px) - 0.5px), var(--bg, #000000) var(--ear, 8px));
+  }
+  #notch.curve-own .ear.right {
+    background: radial-gradient(var(--ear, 8px) var(--ear-y, var(--ear, 8px)) at 100% 100%, transparent calc(var(--ear, 8px) - 0.5px), var(--bg, #000000) var(--ear, 8px));
+  }
+  #notch.floating {
+    border-radius: var(--r, 16px);
+  }
+  #notch.floating:not(.autohidden) {
+    top: var(--gap, 10px);
+  }
+  #notch.floating .ear {
+    display: none;
+  }
+  .notch-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+
+  #glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    background:
+      radial-gradient(120% 90% at 12% 80%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+      radial-gradient(90% 70% at 85% 0%, color-mix(in srgb, var(--accent2) 10%, transparent), transparent 60%);
+  }
+  #notch.open.glow-on.has-media.on-home #glow {
+    opacity: 1;
+  }
+  #notch.look-glass,
+  #notch.look-blur {
+    --dim: #a7a7ac;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  #notch.look-blur.css-blur {
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  }
+  #notch.look-clear {
+    --dim: #b4b4ba;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 8px rgba(0, 0, 0, 0.35);
+  }
+  #notch:is(.look-glass, .look-blur, .look-clear)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 55%);
+    box-shadow:
+      inset 1px 0 rgba(255, 255, 255, 0.14),
+      inset -1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px rgba(255, 255, 255, 0.22);
+  }
+  #notch.look-blur::before {
+    box-shadow:
+      inset 1px 0 rgba(255, 255, 255, 0.14),
+      inset -1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px rgba(255, 255, 255, 0.22),
+      inset var(--frost-d, 0px) 0 rgba(18, 18, 22, 0.28),
+      inset calc(-1 * var(--frost-d, 0px)) 0 rgba(18, 18, 22, 0.28),
+      inset 0 calc(-1 * var(--frost-d, 0px)) rgba(18, 18, 22, 0.28);
+  }
+  #notch.look-clear::before {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 60%);
+    box-shadow:
+      inset 1px 0 rgba(255, 255, 255, 0.24),
+      inset -1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1px rgba(255, 255, 255, 0.4),
+      inset 0 0 14px rgba(255, 255, 255, 0.08);
+  }
+  #notch.floating.look-glass::before {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+  #notch.floating.look-blur::before {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+      inset 0 0 0 var(--frost-d, 0px) rgba(18, 18, 22, 0.28);
+  }
+  #notch.floating.look-clear::before {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+      inset 0 0 14px rgba(255, 255, 255, 0.08);
+  }
+
+  #closed-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+  #notch.open #closed-layer {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 0.08s;
+  }
+  #open-layer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--open-w, 680px);
+    max-width: calc(100vw - 20px);
+    padding: 8px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.94) translateY(-6px);
+    transform-origin: top center;
+    transition: opacity 0.18s ease, transform 0.35s var(--smooth);
+  }
+  #notch.open #open-layer {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%);
+    transition: opacity 0.3s ease 0.1s, transform 0.5s var(--spring) 0.04s;
+  }
+  #notch.layout-bento #open-layer {
+    padding: 10px 14px 12px 10px;
+  }
+  .tab-page-in {
+    animation: pageIn 0.35s var(--smooth);
+  }
+  #pages.sliding {
+    clip-path: inset(-8px -18px -14px);
+  }
+
+  #tonznook-dock {
+    position: absolute;
+    top: calc(var(--gap, 0px) + var(--h, 196px) + var(--dock-gap, 10px));
+    left: 50%;
+    width: var(--open-w, 680px);
+    max-width: calc(100vw - 20px);
+    height: var(--dock-h, 36px);
+    z-index: 6;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-10px) scale(0.95);
+    transform-origin: top center;
+    transition: opacity 0.18s ease, transform 0.35s var(--smooth), top var(--dur) var(--smooth), width var(--dur) var(--smooth), visibility 0s linear 0.35s;
+  }
+  #tonznook-dock[data-keyboard-available] {
+    visibility: visible;
+  }
+  #tonznook-dock.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+    transition: opacity 0.3s ease 0.06s, transform var(--dur) var(--spring) 0.02s, top var(--dur) var(--spring), width var(--dur) var(--spring), visibility 0s linear 0s;
+  }
+  #tonznook-dock:focus-within {
+    transition-delay: 0s;
+  }
+  #tonznook-dock.closing {
+    transition-timing-function: ease, var(--smooth), var(--smooth), var(--smooth), linear;
+  }
+  .tonznook-dock-handle {
+    display: block;
+    width: 42px;
+    height: 3.5px;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-notch-fg) 30%, transparent);
+    opacity: 1;
+    transform: translateY(0) scaleX(1);
+    transition: opacity 0.22s ease, transform 0.32s var(--smooth);
+  }
+  .tonznook-dock-handle.dock-shown {
+    opacity: 0;
+    transform: translateY(3px) scaleX(0.45);
+    pointer-events: none;
+  }
+  .tonznook-dock-pill {
+    background: var(--bg, #000000);
+    border: 1px solid color-mix(in srgb, var(--color-notch-fg) 10%, transparent);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.4s ease;
+  }
+  #tonznook-dock.ink-dark .tonznook-dock-pill {
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  #tonznook-dock:is(.look-glass, .look-blur, .look-clear) .tonznook-dock-pill {
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  #tonznook-dock:is(.look-blur, .look-clear) .tonznook-dock-pill {
+    background: rgba(18, 18, 24, 0.78);
+  }
+  #tonznook-dock.look-clear .tonznook-dock-pill {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  #tonznook-dock.open.glow-on.has-media.on-home .tonznook-dock-pill {
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 16%, rgba(0, 0, 0, 0.5)), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  #tonznook-dock.shadow-off .tonznook-dock-pill,
+  #tonznook-dock.shadow-off.open.glow-on.has-media.on-home .tonznook-dock-pill {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-notch-fg) 12%, transparent);
+  }
+
+  .tabs-probe {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .tabs-probe *,
+  .tabs-probe .tab-name {
+    transition: none !important;
+  }
+  #tabs.pill .tab.active {
+    background: transparent;
+  }
+  #tabs:not(.pill) .tab.active {
+    background: color-mix(in srgb, var(--color-notch-fg) 14%, transparent);
+  }
+  .tab-pill {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 2px;
+    height: 24px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .tab-pill.show {
+    opacity: 1;
+  }
+  .tab-pill.glide {
+    transition: opacity 0.2s, transform 0.42s var(--spring), width 0.42s var(--spring);
+  }
+  #tonznook-dock.ink-dark .tab-pill {
+    background: rgba(0, 0, 0, 0.12);
+  }
+  #tonznook-dock.ink-dark:not(.glow-on) .shelf-badge {
+    background: var(--notch-text);
+    color: #ffffff;
+  }
+
+  #outlineFx {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 4;
+  }
+  #outlineFx g {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(0 0 3px var(--ol-c)) drop-shadow(0 0 6px var(--ol-c));
+  }
+  #outlineFx g.on {
+    opacity: 1;
+  }
+  #outlineFx path {
+    fill: none;
+    stroke: var(--ol-c);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+  }
+  #outlineFx .ol-glow path {
+    opacity: 0;
+  }
+  #outlineFx .ol-timer path {
+    transition: stroke-dasharray 1s linear, stroke 0.6s ease;
+  }
+  #outlineFx .ol-timer.blink {
+    animation: olTimerBlink 0.45s ease-in-out 4;
+  }
+  #outlineFx .ol-timer.blink path {
+    transition: none;
+  }
+
+  .notif-stack.pile .nf-card {
+    --nf-tint: color-mix(in srgb, var(--color-notch-fg) 6%, transparent);
+    background: linear-gradient(var(--nf-tint), var(--nf-tint)), var(--notch-bg, #000);
+    transition: transform 0.42s var(--spring), opacity 0.3s ease, clip-path 0.3s ease, background 0.15s;
+  }
+  .notif-stack.pile .nf-card.front:hover {
+    --nf-tint: color-mix(in srgb, var(--color-notch-fg) 10%, transparent);
+  }
+  .notif-stack.pile .nf-card:not(.front) {
+    --nf-tint: color-mix(in srgb, var(--color-notch-fg) 11%, transparent);
+    pointer-events: none;
+  }
+  #notch:is(.look-glass, .look-blur, .look-clear) .notif-stack.pile .nf-card {
+    --nf-tint: rgba(0, 0, 0, 0.3);
+  }
+  #notch:is(.look-glass, .look-blur, .look-clear) .notif-stack.pile .nf-card.front:hover {
+    --nf-tint: rgba(0, 0, 0, 0.4);
+  }
+  #notch:is(.look-glass, .look-blur, .look-clear) .notif-stack.pile .nf-card:not(.front) {
+    --nf-tint: rgba(0, 0, 0, 0.38);
+  }
+  .notif-stack.pile .nf-card:not(.nf-away) {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+  #notch.ink-dark .notif-stack.pile .nf-card:not(.nf-away) {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+  .notif-stack.pile .nf-card:not(.front) > * {
+    opacity: var(--nf-in, 0);
+  }
+  .notif-stack.pile.swiping .nf-card {
+    transition: background 0.15s;
+  }
+  .notif-stack.pile .nf-card.nf-away {
+    transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.28s ease;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #tabs .tab,
+    #tabs .tab-name,
+    #tabs .tab-pill {
+      transition: none;
+    }
+    .tab-page-in {
+      animation: none;
+    }
+    #notch,
+    .ear,
+    #closed-layer,
+    #open-layer,
+    #tonznook-dock,
+    .tonznook-dock-handle {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
